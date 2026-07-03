@@ -4,11 +4,12 @@ import com.example.coursemanagementsystem.models.Course;
 import com.example.coursemanagementsystem.models.Instructor;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface IInstructorRepo {
     List<Instructor> findAll();
-    Instructor findById(Integer id);
+    Optional<Instructor> findById(Integer id);
     Instructor create(Instructor instructor);
-    Instructor update(Integer id, Instructor instructor);
-    Instructor deleteById(Integer id);
+    Optional<Instructor> update(Integer id, Instructor instructor);
+    Optional<Instructor> deleteById(Integer id);
 }

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class CourseRepo implements ICourseRepo {
@@ -17,9 +18,9 @@ public class CourseRepo implements ICourseRepo {
     }
 
     @Override
-    public Course findById(Integer id) {
-        if (courses.isEmpty()) return null;
-        return courses.stream().filter(course -> course.getId().equals(id)).findFirst().orElse(null);
+    public Optional<Course> findById(Integer id) {
+        if (courses.isEmpty()) return Optional.empty();
+        return courses.stream().filter(course -> course.getId().equals(id)).findFirst();
     }
 
     @Override
@@ -29,25 +30,23 @@ public class CourseRepo implements ICourseRepo {
     }
 
     @Override
-    public Course update(Integer id, Course course) {
-        if (courses.isEmpty()) return null;
-        Course course1 = findById(id);
+    public Optional<Course> update(Integer id, Course course) {
+        Course course1 = findById(id).orElse(null);
         if (course1 == null){
-            return null;
+            return Optional.empty();
         }
         courses.remove(course1);
         courses.add(course);
-        return course;
+        return Optional.of(course);
     }
 
     @Override
-    public Course deleteById(Integer id) {
-        if (courses.isEmpty()) return null;
-        Course course = findById(id);
+    public Optional<Course> deleteById(Integer id) {
+        Course course = findById(id).orElse(null);
         if (course == null){
-            return null;
+            return Optional.empty();
         }
         courses.remove(course);
-        return course;
+        return Optional.of(course);
     }
 }

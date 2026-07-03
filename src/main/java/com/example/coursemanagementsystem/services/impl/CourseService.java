@@ -1,5 +1,6 @@
 package com.example.coursemanagementsystem.services.impl;
 
+import com.example.coursemanagementsystem.exceptions.ResourceNotFoundException;
 import com.example.coursemanagementsystem.models.Course;
 import com.example.coursemanagementsystem.repositories.IInstructorRepo;
 import com.example.coursemanagementsystem.repositories.impl.CourseRepo;
@@ -31,21 +32,20 @@ public class CourseService implements ICourseService{
 
     @Override
     public Course getById(Integer id) {
-        return courseRepo.findById(id);
+        return courseRepo.findById(id).orElseThrow(()-> new ResourceNotFoundException("Course not found"));
     }
     @Override
     public Course create(Course course) {
-        if (instructorRepo.findById(course.getInstructorId())==null) return null;
+        if (instructorRepo.findById(course.getInstructorId()).isEmpty()) return null;
         return courseRepo.create(course);
     }
     @Override
     public Course update(Integer id, Course course) {
-        if (instructorRepo.findById(course.getInstructorId())==null) return null;
-        return  courseRepo.update(id, course);
+        return  courseRepo.update(id, course).orElseThrow(()-> new ResourceNotFoundException("Course not found"));
     }
 
     @Override
     public Course deleteById(Integer id) {
-        return  courseRepo.deleteById(id);
+        return  courseRepo.deleteById(id).orElseThrow(()-> new ResourceNotFoundException("Course not found"));
     }
 }

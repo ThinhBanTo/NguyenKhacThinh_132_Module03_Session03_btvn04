@@ -3,11 +3,12 @@ package com.example.coursemanagementsystem.repositories;
 import com.example.coursemanagementsystem.models.Course;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ICourseRepo {
     List<Course> findAll();
-    Course findById(Integer id);
+    Optional<Course> findById(Integer id);
     Course create(Course course);
-    Course update(Integer id, Course course);
-    Course deleteById(Integer id);
+    Optional<Course> update(Integer id, Course course);
+    Optional<Course> deleteById(Integer id);
 }

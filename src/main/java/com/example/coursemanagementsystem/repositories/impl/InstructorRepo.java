@@ -1,11 +1,14 @@
 package com.example.coursemanagementsystem.repositories.impl;
 
+import com.example.coursemanagementsystem.exceptions.ResourceNotFoundException;
 import com.example.coursemanagementsystem.models.Instructor;
 import com.example.coursemanagementsystem.repositories.IInstructorRepo;
 import org.springframework.stereotype.Repository;
 
+import javax.swing.text.html.Option;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class InstructorRepo implements IInstructorRepo {
@@ -17,9 +20,10 @@ public class InstructorRepo implements IInstructorRepo {
     }
 
     @Override
-    public Instructor findById(Integer id) {
-        if (Instructors==null)return null;
-        return Instructors.stream().filter(Instructor -> Instructor.getId().equals(id)).findFirst().orElse(null);
+    public Optional<Instructor> findById(Integer id) {
+        //optional: coi như 1 cái hộp chứa cả trg hợp null cũng đc
+        if (Instructors==null)return Optional.empty();
+        return Instructors.stream().filter(Instructor -> Instructor.getId().equals(id)).findFirst();
     }
 
     @Override
@@ -29,25 +33,19 @@ public class InstructorRepo implements IInstructorRepo {
     }
 
     @Override
-    public Instructor update(Integer id, Instructor Instructor) {
-        if  (Instructors==null)return null;
-        Instructor Instructor1 = findById(id);
-        if (Instructor1 == null){
-            return null;
-        }
-        Instructors.remove(Instructor1);
+    public Optional<Instructor> update(Integer id, Instructor Instructor) {
+        Instructor existInstructor = findById(id).orElse(null);
+        if(existInstructor==null)return Optional.empty();
+        Instructors.remove(existInstructor);
         Instructors.add(Instructor);
-        return Instructor;
+        return Optional.of(Instructor);
     }
 
     @Override
-    public Instructor deleteById(Integer id) {
-        if  (Instructors==null)return null;
-        Instructor Instructor = findById(id);
-        if (Instructor == null){
-            return null;
-        }
-        Instructors.remove(Instructor);
-        return Instructor;
+    public Optional<Instructor> deleteById(Integer id) {
+        Instructor existInstructor = findById(id).orElse(null);
+        if(existInstructor==null)return Optional.empty();
+        Instructors.remove(existInstructor);
+        return Optional.of(existInstructor);
     }
 }

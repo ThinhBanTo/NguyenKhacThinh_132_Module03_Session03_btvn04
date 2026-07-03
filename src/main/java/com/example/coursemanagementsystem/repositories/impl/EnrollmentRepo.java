@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class EnrollmentRepo implements IEnrollmentRepo {
@@ -17,9 +18,9 @@ public class EnrollmentRepo implements IEnrollmentRepo {
     }
 
     @Override
-    public Enrollment findById(Integer id) {
-        if (Enrollments==null)return null;
-        return Enrollments.stream().filter(Enrollment -> Enrollment.getId().equals(id)).findFirst().orElse(null);
+    public Optional<Enrollment> findById(Integer id) {
+        if (Enrollments==null)return Optional.empty();
+        return Enrollments.stream().filter(Enrollment -> Enrollment.getId().equals(id)).findFirst();
     }
 
     @Override
@@ -29,25 +30,23 @@ public class EnrollmentRepo implements IEnrollmentRepo {
     }
 
     @Override
-    public Enrollment update(Integer id, Enrollment Enrollment) {
-        if  (Enrollments==null)return null;
-        Enrollment Enrollment1 = findById(id);
+    public Optional<Enrollment> update(Integer id, Enrollment Enrollment) {
+        Enrollment Enrollment1 = findById(id).orElse(null);
         if (Enrollment1 == null){
-            return null;
+            return Optional.empty();
         }
         Enrollments.remove(Enrollment1);
         Enrollments.add(Enrollment);
-        return Enrollment;
+        return Optional.of(Enrollment);
     }
 
     @Override
-    public Enrollment deleteById(Integer id) {
-        if  (Enrollments==null)return null;
-        Enrollment Enrollment = findById(id);
-        if (Enrollment == null){
-            return null;
+    public Optional<Enrollment> deleteById(Integer id) {
+        Enrollment Enrollment1 = findById(id).orElse(null);
+        if (Enrollment1 == null){
+            return Optional.empty();
         }
-        Enrollments.remove(Enrollment);
-        return Enrollment;
+        Enrollments.remove(Enrollment1);
+        return Optional.of(Enrollment1);
     }
 }

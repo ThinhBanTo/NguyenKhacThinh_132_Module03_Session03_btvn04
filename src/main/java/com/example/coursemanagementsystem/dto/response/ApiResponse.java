@@ -1,4 +1,4 @@
-package com.example.coursemanagementsystem.dto;
+package com.example.coursemanagementsystem.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

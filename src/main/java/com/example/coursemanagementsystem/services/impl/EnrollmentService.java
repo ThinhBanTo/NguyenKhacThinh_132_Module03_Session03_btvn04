@@ -1,4 +1,5 @@
 package com.example.coursemanagementsystem.services.impl;
+import com.example.coursemanagementsystem.exceptions.ResourceNotFoundException;
 import com.example.coursemanagementsystem.models.Enrollment;
 import com.example.coursemanagementsystem.repositories.ICourseRepo;
 import com.example.coursemanagementsystem.repositories.IEnrollmentRepo;
@@ -28,7 +29,7 @@ public class EnrollmentService implements IEnrollmentService {
 
     @Override
     public Enrollment getById(Integer id) {
-        return  EnrollmentRepo.findById(id);
+        return  EnrollmentRepo.findById(id).orElseThrow(()-> new ResourceNotFoundException("Enrollment not found"));
     }
     @Override
     public Enrollment create(Enrollment Enrollment) {
@@ -38,12 +39,11 @@ public class EnrollmentService implements IEnrollmentService {
     }
     @Override
     public Enrollment update(Integer id, Enrollment Enrollment) {
-        if (CourseRepo.findById(Enrollment.getCourseId()) == null) return null;
-        return  EnrollmentRepo.update(id, Enrollment);
+        return  EnrollmentRepo.update(id, Enrollment).orElseThrow(()-> new ResourceNotFoundException("Enrollment not found"));
     }
 
     @Override
     public Enrollment deleteById(Integer id) {
-        return  EnrollmentRepo.deleteById(id);
+        return  EnrollmentRepo.deleteById(id).orElseThrow(()-> new ResourceNotFoundException("Enrollment not found"));
     }
 }
